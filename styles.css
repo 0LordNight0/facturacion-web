@@ -1,0 +1,384 @@
+/* Variables de Diseño */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    --card-bg: #ffffff;
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --text-light: #9ca3af;
+    --border-color: #e5e7eb;
+    --focus-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --transition-speed: 0.2s;
+}
+
+/* Reset y Estilos Globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.5rem;
+}
+
+.app-header .subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Contenedor Principal (Flexbox) */
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Tarjetas (Cards) */
+.form-sectioncard, 
+.invoice-sectioncard {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.form-sectioncard {
+    flex: 1 1 380px; /* Base de 380px, puede crecer y encoger */
+}
+
+.invoice-sectioncard {
+    flex: 1.5 1 550px; /* Más ancho para la tabla de facturación */
+}
+
+h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #111827;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.75rem;
+}
+
+/* Estilos de Formulario */
+.form-group {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: #f9fafb;
+    transition: all var(--transition-speed) ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+    box-shadow: var(--focus-shadow);
+}
+
+input::placeholder {
+    color: var(--text-light);
+}
+
+/* Botón Agregar */
+#btn-add {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+#btn-add:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -2px rgba(79, 70, 229, 0.3);
+}
+
+#btn-add:active {
+    transform: translateY(1px);
+}
+
+/* Tabla de Factura */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+}
+
+th {
+    background-color: #f9fafb;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Alinear textos en la tabla */
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Celda vacía */
+.empty-message {
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    padding: 2.5rem 1rem;
+}
+
+/* Botón Eliminar en las filas */
+.btn-delete {
+    padding: 0.4rem 0.75rem;
+    background-color: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-color);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.btn-delete:active {
+    transform: scale(0.95);
+}
+
+/* Sección de Totales */
+.invoice-summary {
+    background-color: #f9fafb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-secondary);
+}
+
+.summary-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.summary-divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 0.75rem 0;
+}
+
+.text-discount {
+    color: #16a34a; /* Color verde para indicar beneficio */
+    font-weight: 500;
+}
+
+.total-row {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Footer */
+.app-footer {
+    margin-top: auto;
+    padding-top: 3rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+/* Media Queries para adaptabilidad */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-sectioncard, 
+    .invoice-sectioncard {
+        flex: 1 1 auto;
+    }
+}
+
+/* Catálogo Colapsable de Inventario */
+.catalog-details {
+    margin-top: 1.5rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    background-color: #f9fafb;
+    padding: 0.5rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.catalog-details[open] {
+    background-color: #ffffff;
+    border-style: solid;
+}
+
+.catalog-details summary {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    outline: none;
+    user-select: none;
+}
+
+.catalog-details summary:hover {
+    color: var(--primary-hover);
+}
+
+.catalog-scroll {
+    max-height: 180px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-right: 0.25rem;
+}
+
+/* Scrollbar estilizado para el catálogo */
+.catalog-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.catalog-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.catalog-scroll::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.catalog-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--text-light);
+}
+
+.catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.catalog-table th, 
+.catalog-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.catalog-table th {
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.catalog-table tr:hover td {
+    background-color: #f9fafb;
+}
+

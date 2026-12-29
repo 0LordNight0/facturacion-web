@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación - Tienda</title>
+    <!-- Google Fonts para una tipografía moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Sistema de Facturación</h1>
+        <p class="subtitle">Gestión de compras y facturas en tiempo real</p>
+    </header>
+
+    <main class="app-container">
+        <!-- Sección 1: Formulario de Ingreso -->
+        <section class="form-sectioncard">
+            <h2>Registrar Producto</h2>
+            <form id="product-form" novalidate>
+                <div class="form-group">
+                    <label for="product-code">Código del Producto</label>
+                    <input type="text" id="product-code" placeholder="Ej. P01">
+                </div>
+
+                <div class="form-group">
+                    <label for="product-quantity">Cantidad</label>
+                    <input type="number" id="product-quantity" placeholder="Ej. 3">
+                </div>
+
+                <button type="submit" id="btn-add">Agregar Producto</button>
+            </form>
+
+            <details class="catalog-details">
+                <summary>Ver Catálogo de Inventario (50 ítems)</summary>
+                <div class="catalog-scroll">
+                    <table class="catalog-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th class="text-right">Precio</th>
+                                <th class="text-center">Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P01</td><td>Arroz 1kg</td><td class="text-right">₡1,200</td><td class="text-center">50</td></tr>
+                            <tr><td>P02</td><td>Frijoles Negros 1kg</td><td class="text-right">₡1,400</td><td class="text-center">40</td></tr>
+                            <tr><td>P03</td><td>Azúcar 1kg</td><td class="text-right">₡1,000</td><td class="text-center">30</td></tr>
+                            <tr><td>P04</td><td>Aceite de Girasol 1L</td><td class="text-right">₡2,500</td><td class="text-center">15</td></tr>
+                            <tr><td>P05</td><td>Café Molido 500g</td><td class="text-right">₡3,200</td><td class="text-center">25</td></tr>
+                            <tr><td>P06</td><td>Leche Entera 1L</td><td class="text-right">₡950</td><td class="text-center">60</td></tr>
+                            <tr><td>P07</td><td>Pan Cuadrado</td><td class="text-right">₡1,500</td><td class="text-center">20</td></tr>
+                            <tr><td>P08</td><td>Huevos (12 unidades)</td><td class="text-right">₡1,800</td><td class="text-center">35</td></tr>
+                            <tr><td>P09</td><td>Queso Turrialba 500g</td><td class="text-right">₡2,800</td><td class="text-center">18</td></tr>
+                            <tr><td>P10</td><td>Mantequilla 250g</td><td class="text-right">₡1,200</td><td class="text-center">22</td></tr>
+                            <tr><td>P11</td><td>Atún en conserva</td><td class="text-right">₡1,100</td><td class="text-center">45</td></tr>
+                            <tr><td>P12</td><td>Pasta Espagueti 250g</td><td class="text-right">₡600</td><td class="text-center">50</td></tr>
+                            <tr><td>P13</td><td>Salsa de Tomate</td><td class="text-right">₡900</td><td class="text-center">30</td></tr>
+                            <tr><td>P14</td><td>Sal Fina 500g</td><td class="text-right">₡500</td><td class="text-center">15</td></tr>
+                            <tr><td>P15</td><td>Harina de Trigo 1kg</td><td class="text-right">₡1,150</td><td class="text-center">25</td></tr>
+                            <tr><td>P16</td><td>Pechuga de Pollo 1kg</td><td class="text-right">₡4,200</td><td class="text-center">12</td></tr>
+                            <tr><td>P17</td><td>Carne de Res 1kg</td><td class="text-right">₡6,500</td><td class="text-center">8</td></tr>
+                            <tr><td>P18</td><td>Chuleta de Cerdo 1kg</td><td class="text-right">₡4,800</td><td class="text-center">10</td></tr>
+                            <tr><td>P19</td><td>Jamón York 250g</td><td class="text-right">₡1,900</td><td class="text-center">15</td></tr>
+                            <tr><td>P20</td><td>Salchichón 500g</td><td class="text-right">₡2,300</td><td class="text-center">12</td></tr>
+                            <tr><td>P21</td><td>Detergente Líquido 1.5L</td><td class="text-right">₡4,500</td><td class="text-center">10</td></tr>
+                            <tr><td>P22</td><td>Jabón de Baño (3 unid)</td><td class="text-right">₡1,600</td><td class="text-center">30</td></tr>
+                            <tr><td>P23</td><td>Champú 400ml</td><td class="text-right">₡2,900</td><td class="text-center">15</td></tr>
+                            <tr><td>P24</td><td>Desodorante 150ml</td><td class="text-right">₡2,400</td><td class="text-center">20</td></tr>
+                            <tr><td>P25</td><td>Crema Dental 100ml</td><td class="text-right">₡1,300</td><td class="text-center">25</td></tr>
+                            <tr><td>P26</td><td>Papel Higiénico (4 rollos)</td><td class="text-right">₡1,500</td><td class="text-center">40</td></tr>
+                            <tr><td>P27</td><td>Servilletas (100 unid)</td><td class="text-right">₡800</td><td class="text-center">50</td></tr>
+                            <tr><td>P28</td><td>Lavaplatos Líquido</td><td class="text-right">₡1,200</td><td class="text-center">18</td></tr>
+                            <tr><td>P29</td><td>Desinfectante Multiusos</td><td class="text-right">₡1,450</td><td class="text-center">20</td></tr>
+                            <tr><td>P30</td><td>Cloro 1L</td><td class="text-right">₡950</td><td class="text-center">25</td></tr>
+                            <tr><td>P31</td><td>Refresco de Cola 2L</td><td class="text-right">₡1,600</td><td class="text-center">35</td></tr>
+                            <tr><td>P32</td><td>Jugo de Naranja 1L</td><td class="text-right">₡1,350</td><td class="text-center">30</td></tr>
+                            <tr><td>P33</td><td>Agua Embotellada 1.5L</td><td class="text-right">₡750</td><td class="text-center">50</td></tr>
+                            <tr><td>P34</td><td>Cerveza Nacional (Lata)</td><td class="text-right">₡1,100</td><td class="text-center">48</td></tr>
+                            <tr><td>P35</td><td>Galletas de Chocolate</td><td class="text-right">₡900</td><td class="text-center">40</td></tr>
+                            <tr><td>P36</td><td>Papas Tostadas Familiares</td><td class="text-right">₡1,750</td><td class="text-center">25</td></tr>
+                            <tr><td>P37</td><td>Chocolates Surtidos</td><td class="text-right">₡2,500</td><td class="text-center">30</td></tr>
+                            <tr><td>P38</td><td>Helado de Vainilla 1L</td><td class="text-right">₡3,400</td><td class="text-center">12</td></tr>
+                            <tr><td>P39</td><td>Manzanas Rojas (1kg)</td><td class="text-right">₡2,200</td><td class="text-center">15</td></tr>
+                            <tr><td>P40</td><td>Bananos (1kg)</td><td class="text-right">₡800</td><td class="text-center">100</td></tr>
+                            <tr><td>P41</td><td>Papas Blancas (1kg)</td><td class="text-right">₡1,400</td><td class="text-center">60</td></tr>
+                            <tr><td>P42</td><td>Cebolla Amarilla (1kg)</td><td class="text-right">₡1,300</td><td class="text-center">45</td></tr>
+                            <tr><td>P43</td><td>Tomate de Mesa (1kg)</td><td class="text-right">₡1,650</td><td class="text-center">40</td></tr>
+                            <tr><td>P44</td><td>Zanahoria (1kg)</td><td class="text-right">₡900</td><td class="text-center">35</td></tr>
+                            <tr><td>P45</td><td>Limón Ácido (1kg)</td><td class="text-right">₡1,200</td><td class="text-center">80</td></tr>
+                            <tr><td>P46</td><td>Aguacate Hass (1kg)</td><td class="text-right">₡3,900</td><td class="text-center">20</td></tr>
+                            <tr><td>P47</td><td>Yogur Griego 500g</td><td class="text-right">₡2,100</td><td class="text-center">15</td></tr>
+                            <tr><td>P48</td><td>Cereal de Maíz 300g</td><td class="text-right">₡2,250</td><td class="text-center">20</td></tr>
+                            <tr><td>P49</td><td>Mayonesa 400g</td><td class="text-right">₡1,700</td><td class="text-center">22</td></tr>
+                            <tr><td>P50</td><td>Ketchup 400g</td><td class="text-right">₡1,300</td><td class="text-center">25</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <!-- Sección 2: Detalle de Factura -->
+        <section class="invoice-sectioncard">
+            <h2>Detalle de la Factura</h2>
+            
+            <div class="table-container">
+                <table id="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="text-right">Precio Unitario</th>
+                            <th class="text-center">Cant.</th>
+                            <th class="text-right">Total</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-body">
+                        <tr id="empty-message-row">
+                            <td colspan="5" class="empty-message">
+                                No existen productos registrados en la factura.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Resumen Financiero -->
+            <div class="invoice-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="summary-subtotal">₡0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>IVA (13%):</span>
+                    <span id="summary-iva">₡0.00</span>
+                </div>
+                <div class="summary-row text-discount">
+                    <span>Descuento (5%):</span>
+                    <span id="summary-discount">₡0.00</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-row total-row">
+                    <span>Total a Pagar:</span>
+                    <span id="summary-total">₡0.00</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 - Sistema de Facturación. HTML5, CSS3 & JavaScript.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
